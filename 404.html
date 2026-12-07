@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Page not found | Kafeel A</title>
+  <meta name="theme-color" content="#111111" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="error-page">
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow" viewBox="0 0 24 24">
+      <path d="M4 12h16M14 6l6 6-6 6" />
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8 7h9v9" />
+    </symbol>
+  </svg>
+
+  <header class="error-nav">
+    <div class="container error-nav__inner">
+      <a class="nav__logo" href="index.html">KAFEEL A<span>.</span></a>
+      <a class="error-nav__back" href="index.html">
+        Back to portfolio
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+      </a>
+    </div>
+  </header>
+
+  <main class="error-main">
+    <div class="container error-main__inner">
+      <p class="eyebrow"><span class="eyebrow__line"></span>Error 404 / Page not found</p>
+      <h1 class="error-title">Lost in <br /><em>the code.</em></h1>
+      <p class="error-text">
+        The page you're looking for doesn't exist, moved, or is still being
+        built. Let's get you back to familiar ground.
+      </p>
+      <a class="btn btn--primary" href="index.html">
+        <span>Return home</span>
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
+      </a>
+      <span class="error-code" aria-hidden="true">404</span>
+    </div>
+  </main>
+
+  <footer class="error-footer">
+    <div class="container error-footer__inner">
+      <span>Kafeel A. — Turning curiosity into code.</span>
+      <span id="errorYear">2026</span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("errorYear").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Local tooling / OS files
+.DS_Store
+Thumbs.db
+.vercel/
+node_modules/
+
+# Temporary design-check screenshots
+preview-*.png
+check-*.png
+final-*.png
+m-*.png
+crop-*.png
+qa-*.png
+.playwright-mcp/
