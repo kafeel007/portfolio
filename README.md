@@ -187,6 +187,15 @@ direct email fallback. There is no fake success state.
 The static site and `/api/contact` are deployed together. A custom domain can
 be added from the Vercel project settings.
 
+### GitHub Pages (static hosting)
+
+The repository can also be served from GitHub Pages. Commit an empty
+`.nojekyll` file at the root (already included) so the files are served as-is.
+Everything except the contact endpoint works, including the skill wheel. The
+`/api/contact` serverless function does not run on Pages, so the contact form
+falls back to the pre-filled direct email link. Use Vercel (or another Node
+host) when you need live form delivery.
+
 After the first deploy, replace the relative `assets/images/og-cover.png` value
 in the `og:image` and `twitter:image` tags with the full deployed URL (for
 example `https://your-project.vercel.app/assets/images/og-cover.png`). Social
