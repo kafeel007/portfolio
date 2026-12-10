@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spin the Stack — Kafeel A's Skill Wheel</title>
+  <meta name="description" content="An interactive 3D skill wheel. Six tools, one spin, zero percentages. Spin to discover a skill from Kafeel A's stack." />
+  <meta name="theme-color" content="#0b0d0a" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Spin the Stack — Kafeel A's Skill Wheel" />
+  <meta property="og:description" content="Six tools, one wheel, zero percentages. Give it a spin and let chance pick your next skill." />
+  <meta property="og:image" content="assets/images/og-cover.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Spin the Stack — Kafeel A's Skill Wheel" />
+  <meta name="twitter:description" content="Six tools, one wheel, zero percentages. Give it a spin." />
+  <meta name="twitter:image" content="assets/images/og-cover.png" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="wheel.css" />
+</head>
+<body class="wheel-page">
+  <a class="skip-link" href="#wheelApp">Skip to the skill wheel</a>
+
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="M7 17 17 7M8 7h9v9" />
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M4 12h16M14 6l6 6-6 6" />
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" />
+    </symbol>
+    <symbol id="i-sound-on" viewBox="0 0 24 24">
+      <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+      <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />
+    </symbol>
+    <symbol id="i-sound-off" viewBox="0 0 24 24">
+      <path d="M11 5 6 9H2v6h4l5 4V5Z" />
+      <path d="m16 9 5 6M21 9l-5 6" />
+    </symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24">
+      <path d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6" />
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v5M14 11v5" />
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" />
+    </symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="index.html" aria-label="Kafeel A — back to the portfolio">KAFEEL A<span>.</span></a>
+
+      <div class="topbar__actions">
+        <p class="topbar__context">Skill wheel <span>/ 01</span></p>
+
+        <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="Sound effects" title="Mute sound effects">
+          <svg class="sound-toggle__icon sound-toggle__icon--on" aria-hidden="true"><use href="#i-sound-on" /></svg>
+          <svg class="sound-toggle__icon sound-toggle__icon--off" aria-hidden="true"><use href="#i-sound-off" /></svg>
+          <span class="sound-toggle__label" id="soundLabel">Sound on</span>
+        </button>
+
+        <a class="back-link" href="index.html">
+          <span class="back-link__long">Back to portfolio</span>
+          <span class="back-link__short">Portfolio</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-up" /></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="app" id="wheelApp">
+    <section class="hero" aria-labelledby="wheelTitle">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="eyebrow__line" aria-hidden="true"></span>Interactive / Skill wheel</p>
+
+        <h1 class="hero__title" id="wheelTitle">Spin the <br /><em>stack.</em></h1>
+
+        <p class="hero__lede">
+          Six tools I'm learning with, one wheel, and no percentages.
+          Give it a spin and let chance choose what to explore next.
+        </p>
+
+        <dl class="hero__stats">
+          <div>
+            <dt>Skills</dt>
+            <dd>06</dd>
+          </div>
+          <div>
+            <dt>Slices</dt>
+            <dd>60&deg;</dd>
+          </div>
+          <div>
+            <dt>Spins at once</dt>
+            <dd>01</dd>
+          </div>
+        </dl>
+
+        <ul class="legend" id="skillLegend" aria-label="Skills on the wheel"></ul>
+
+        <p class="hero__hint">
+          <svg class="icon" aria-hidden="true"><use href="#i-spark" /></svg>
+          <span>Press <kbd>SPIN</kbd> or hit <kbd>Space</kbd> when it's focused.</span>
+        </p>
+      </div>
+
+      <div class="hero__stage">
+        <div class="wheel-scene">
+          <div class="wheel-halo" id="wheelHalo" aria-hidden="true"></div>
+          <div class="wheel-floor" aria-hidden="true"></div>
+
+          <div class="wheel-stage" id="wheelStage">
+            <div class="wheel-depth wheel-depth--3" aria-hidden="true"></div>
+            <div class="wheel-depth wheel-depth--2" aria-hidden="true"></div>
+            <div class="wheel-depth wheel-depth--1" aria-hidden="true"></div>
+
+            <div class="wheel-rim">
+              <div class="wheel-rotor" id="wheelRotor" aria-hidden="true">
+                <div class="wheel-face" id="wheelFace"></div>
+                <div class="wheel-sheen"></div>
+                <div class="wheel-labels" id="wheelLabels"></div>
+              </div>
+            </div>
+
+            <div class="wheel-hub">
+              <button class="spin-button" id="spinButton" type="button" aria-label="Spin the skill wheel" aria-describedby="wheelCaption" aria-busy="false">
+                <span class="spin-button__pulse" aria-hidden="true"></span>
+                <span class="spin-button__label">SPIN</span>
+                <span class="spin-button__meta">Let chance decide</span>
+              </button>
+            </div>
+
+            <div class="wheel-pointer" aria-hidden="true">
+              <span class="wheel-pointer__pulse"></span>
+              <svg viewBox="0 0 58 78" focusable="false">
+                <defs>
+                  <linearGradient id="pointerLime" x1="29" y1="8" x2="29" y2="74" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#e7ff9d" />
+                    <stop offset=".48" stop-color="#c5ff41" />
+                    <stop offset="1" stop-color="#8dcc1c" />
+                  </linearGradient>
+                  <linearGradient id="pointerSteel" x1="10" y1="6" x2="48" y2="66" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#5b6253" />
+                    <stop offset=".5" stop-color="#1b1f18" />
+                    <stop offset="1" stop-color="#090b08" />
+                  </linearGradient>
+                </defs>
+                <path d="M29 75 5.5 28.5A27 27 0 0 1 52.5 28.5L29 75Z" fill="url(#pointerSteel)" stroke="#070906" stroke-width="1.5" />
+                <path d="M29 66 12 31a22.5 22.5 0 0 1 34 0L29 66Z" fill="url(#pointerLime)" />
+                <path d="M29 26a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" fill="#11150d" />
+                <path d="M25 17.5 29 10l4 7.5" fill="none" stroke="#f4ffd0" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+
+          <p class="wheel-caption" id="wheelCaption">Tap <strong>SPIN</strong> to begin <span aria-hidden="true">·</span> Mouse, touch or keyboard</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-grid" aria-label="Spin results">
+      <article class="panel panel--latest" id="latestPanel" aria-live="polite">
+        <header class="panel__head">
+          <p class="panel__kicker">Latest result</p>
+          <span class="panel__index" aria-hidden="true">01</span>
+        </header>
+
+        <div class="latest__empty" id="latestEmpty">
+          <span class="latest__glyph" aria-hidden="true">
+            <svg class="icon"><use href="#i-rotate" /></svg>
+          </span>
+          <div>
+            <p class="latest__empty-title">The wheel is waiting.</p>
+            <p class="latest__empty-text">Your next skill will appear here after the first spin.</p>
+          </div>
+        </div>
+
+        <div class="latest__content" id="latestContent" hidden>
+          <span class="latest__icon" id="latestIcon">
+            <img src="assets/icons/c.svg" alt="" width="38" height="38" />
+          </span>
+          <div class="latest__body">
+            <p class="latest__category" id="latestCategory">Language</p>
+            <h2 class="latest__name" id="latestName">C</h2>
+            <p class="latest__desc" id="latestDesc"></p>
+          </div>
+          <p class="latest__time"><span class="status-dot" aria-hidden="true"></span><span id="latestTime">Just now</span></p>
+        </div>
+      </article>
+
+      <article class="panel panel--history">
+        <header class="panel__head">
+          <p class="panel__kicker">Recent spins</p>
+          <div class="panel__tools">
+            <span class="panel__count" id="historyCount" aria-label="0 saved spins">00</span>
+            <button class="clear-btn" id="clearHistory" type="button" disabled>
+              <svg class="icon" aria-hidden="true"><use href="#i-trash" /></svg>
+              Clear
+            </button>
+          </div>
+        </header>
+
+        <ol class="history-list" id="historyList"></ol>
+
+        <div class="history-empty" id="historyEmpty">
+          <span class="history-empty__line" aria-hidden="true"></span>
+          <p>No spins yet. The first result will land here.</p>
+        </div>
+      </article>
+    </section>
+
+    <noscript>
+      <p class="noscript">The wheel needs JavaScript to spin. The skills on it are C, Python, Java, HTML, Git and GitHub.</p>
+    </noscript>
+  </main>
+
+  <footer class="app-footer">
+    <p>Built with CSS 3D, vanilla JavaScript and the Web Audio API. No libraries.</p>
+    <p><span>Kafeel A.</span> <span aria-hidden="true">—</span> <a href="index.html">Portfolio</a></p>
+  </footer>
+
+  <dialog class="result-dialog" id="resultDialog" aria-labelledby="resultName" aria-describedby="resultDesc">
+    <div class="result-dialog__panel">
+      <button class="dialog-close" id="dialogClose" type="button" aria-label="Close result">
+        <svg class="icon" aria-hidden="true"><use href="#i-close" /></svg>
+      </button>
+
+      <p class="dialog__kicker"><span class="dialog__dot" aria-hidden="true"></span>The wheel picked</p>
+
+      <span class="dialog__icon" id="resultIcon">
+        <img src="assets/icons/c.svg" alt="" width="52" height="52" />
+      </span>
+
+      <p class="dialog__category" id="resultCategory">Programming Language</p>
+      <h2 class="dialog__name" id="resultName">C</h2>
+      <p class="dialog__desc" id="resultDesc"></p>
+
+      <div class="dialog__actions">
+        <button class="btn btn--primary" id="spinAgain" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#i-rotate" /></svg>
+          Spin again
+        </button>
+        <button class="btn btn--ghost" id="closeResult" type="button">Keep this one</button>
+      </div>
+
+      <p class="dialog__note" id="resultNote">Result saved to your recent spins.</p>
+    </div>
+  </dialog>
+
+  <p class="sr-only" id="resultAnnouncer" aria-live="assertive"></p>
+
+  <script src="data.js"></script>
+  <script src="wheel.js"></script>
+</body>
+</html>
