@@ -10,6 +10,7 @@ const SITE = {
   email: "mohammedkafeel178@gmail.com",
   github: "https://github.com/kafeel007",
   linkedin: "https://www.linkedin.com/in/kafeel-a-381015453/",
+  instagram: "https://www.instagram.com/kafeelcodes/",
   location: "Trichy, Tamil Nadu, India",
   photo: "assets/images/kafeel.jpg",
 };

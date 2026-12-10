@@ -136,6 +136,7 @@ The contact section uses direct links only:
 - Phone: `+91 73392 11880` (a tap-to-call `tel:` link)
 - GitHub: <https://github.com/kafeel007>
 - LinkedIn: <https://www.linkedin.com/in/kafeel-a-381015453/>
+- Instagram: <https://www.instagram.com/kafeelcodes/>
 
 There is no contact form and no server-side email endpoint. Every link is real,
 and the phone number is public by request. Update the phone or contact copy in
