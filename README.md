@@ -209,6 +209,7 @@ same domain at the same time.
 | What | Where |
 | --- | --- |
 | Name, role, email, social links, photo path | `data.js` → `SITE` |
+| Contact phone number | `index.html` → contact section |
 | Skills and descriptions | `data.js` → `SKILLS` |
 | Projects | `data.js` → `PROJECTS` |
 | Section copy, education, footer | `index.html` |

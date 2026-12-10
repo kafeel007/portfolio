@@ -2217,6 +2217,10 @@ body.menu-open {
   color: #666;
 }
 
+.contact__label--phone {
+  margin-top: 26px;
+}
+
 .contact__email-row {
   display: flex;
   flex-wrap: wrap;
