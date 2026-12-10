@@ -12,7 +12,7 @@ Engineering student and aspiring software developer.
 - Semantic HTML5
 - Hand-written CSS3 (no framework)
 - Vanilla JavaScript (no dependencies)
-- One Vercel serverless function for the contact form
+- Static, serverless-free contact links (email and phone)
 - Google Fonts: Space Grotesk, Inter, JetBrains Mono
 
 ## Files
@@ -20,14 +20,14 @@ Engineering student and aspiring software developer.
 ```
 index.html               Page structure and content
 style.css                Design system, layout and responsive styles
-script.js                Navigation, skills orbit, projects, form, interactions
+script.js                Navigation, skills orbit, projects and interactions
 data.js                  Skills, projects and personal links (edit this)
 wheel.html               Standalone interactive 3D skill wheel
 wheel.css                Wheel, dialog, history and responsive styles
 wheel.js                 Wheel spin, sound, history and dialog behaviour
-api/contact.js           Real email submission endpoint (Vercel)
 404.html                 Custom not-found page
 favicon.svg              Site favicon
+.nojekyll                Static GitHub Pages marker
 assets/icons/            Official technology logos (local SVG files)
 assets/images/           Portrait, project screenshots, social cover
 scripts/make_og.py       Regenerates the Open Graph cover image
@@ -37,24 +37,14 @@ scripts/make_og.py       Regenerates the Open Graph cover image
 
 ## Run locally
 
-The site is static, so any local server works:
+The site is fully static, so any local server works:
 
 ```bash
 python -m http.server 4173
 ```
 
-Then open <http://127.0.0.1:4173>.
-
-The contact form needs the serverless endpoint. To test the full form locally,
-use the Vercel CLI:
-
-```bash
-npm i -g vercel
-vercel dev
-```
-
-Without the endpoint, the form fails honestly and offers a pre-filled direct
-email link. It never pretends to have sent a message.
+Then open <http://127.0.0.1:4173>. No API keys, database or build step are
+needed.
 
 ---
 
@@ -138,69 +128,38 @@ Recommended screenshot size: **1600 × 1000 px** (16:10), compressed.
 
 ---
 
-## Contact form (real submission)
+## Contact
 
-`api/contact.js` is a Vercel serverless function that sends mail through
-[Resend](https://resend.com). It validates every field, blocks honeypot spam,
-and returns honest errors.
+The contact section uses direct links only:
 
-### 1. Create a Resend account and API key
+- Email: `mohammedkafeel178@gmail.com`
+- Phone: `+91 73392 11880` (a tap-to-call `tel:` link)
+- GitHub: <https://github.com/kafeel007>
+- LinkedIn: <https://www.linkedin.com/in/kafeel-a-381015453/>
 
-<https://resend.com/api-keys>
-
-### 2. Verify a sending domain (recommended)
-
-Add your domain in Resend and create a sender such as
-`Portfolio <hello@yourdomain.com>`.
-
-For a quick test before verifying a domain, Resend's onboarding sender can be
-used, but it only delivers to the account owner's address.
-
-### 3. Add environment variables in Vercel
-
-| Variable | Value |
-| --- | --- |
-| `RESEND_API_KEY` | Your Resend API key |
-| `CONTACT_TO_EMAIL` | `mohammedkafeel178@gmail.com` |
-| `CONTACT_FROM_EMAIL` | `Kafeel Portfolio <hello@yourdomain.com>` |
-
-`CONTACT_TO_EMAIL` defaults to the portfolio email. `CONTACT_FROM_EMAIL`
-defaults to `Kafeel Portfolio <onboarding@resend.dev>`.
-
-### 4. Redeploy
-
-Environment variable changes require a new deployment.
-
-Until this is configured, the endpoint returns **503** and the visitor sees a
-direct email fallback. There is no fake success state.
+There is no contact form and no server-side email endpoint. Every link is real,
+and the phone number is public by request. Update the phone or contact copy in
+`index.html`; update the shared details in `data.js` → `SITE` when they change.
 
 ---
 
-## Deploy to Vercel
+## Deploy
 
-1. Push the repository to GitHub.
-2. Import it at <https://vercel.com/new>.
-3. Framework preset: **Other**. No build command. Output directory: root.
-4. Add the three environment variables above.
-5. Deploy.
+The site is static and is published with **GitHub Pages**:
 
-The static site and `/api/contact` are deployed together. A custom domain can
-be added from the Vercel project settings.
+- Live: <https://kafeel007.github.io/portfolio/>
+- Source: <https://github.com/kafeel007/portfolio>
 
-### GitHub Pages (static hosting)
+Push to the `main` branch of that repository and GitHub Pages rebuilds
+automatically. The included `.nojekyll` file makes Pages serve the files
+as-is. There is no build command or environment variable.
 
-The repository can also be served from GitHub Pages. Commit an empty
-`.nojekyll` file at the root (already included) so the files are served as-is.
-Everything except the contact endpoint works, including the skill wheel. The
-`/api/contact` serverless function does not run on Pages, so the contact form
-falls back to the pre-filled direct email link. Use Vercel (or another Node
-host) when you need live form delivery.
+The original local remote named `pages` points at
+`https://github.com/kafeel007/portfolio.git`. The older `origin` remote points
+at a read-only repository and cannot be pushed to.
 
-After the first deploy, replace the relative `assets/images/og-cover.png` value
-in the `og:image` and `twitter:image` tags with the full deployed URL (for
-example `https://your-project.vercel.app/assets/images/og-cover.png`). Social
-platforms require an absolute image URL. Add a `<link rel="canonical">` with the
-same domain at the same time.
+If the site moves to a custom domain, update the canonical and Open Graph image
+URLs in `index.html` and `wheel.html` to absolute URLs on the new domain.
 
 ---
 
@@ -209,7 +168,7 @@ same domain at the same time.
 | What | Where |
 | --- | --- |
 | Name, role, email, social links, photo path | `data.js` → `SITE` |
-| Contact phone number | `index.html` → contact section |
+| Contact email, phone and social links | `index.html` → contact section |
 | Skills and descriptions | `data.js` → `SKILLS` |
 | Projects | `data.js` → `PROJECTS` |
 | Section copy, education, footer | `index.html` |
@@ -224,11 +183,10 @@ The current year in the footer is generated by JavaScript.
 
 - Semantic landmarks, skip link, visible focus states.
 - Mobile menu with `aria-expanded`, Escape-to-close and focus return.
-- Form errors are linked with `aria-describedby` and `aria-invalid`.
 - The orbital animation pauses on hover and keyboard focus.
 - `prefers-reduced-motion` disables the orbit, reveals and smooth scrolling.
 - Hero and static section copy remain visible without JavaScript. The
-  interactive skill orbit, project grid and contact form require it.
+  interactive skill orbit and project grid require it.
 - On the wheel, the result dialog is announced with an assertive live region,
   the selected sector is marked visually, and Escape returns focus to SPIN.
 
@@ -238,6 +196,7 @@ The current year in the footer is generated by JavaScript.
 
 - No fake projects, metrics, certifications or achievements are included.
 - No proficiency percentages are shown.
-- All social URLs and the email address are the real ones supplied.
+- All social URLs, the email address and the phone number are the real ones
+  supplied.
 - The portrait is a real photograph. The labelled placeholder remains as a
   graceful fallback if `assets/images/kafeel.jpg` is missing.

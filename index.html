@@ -10,13 +10,15 @@
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#111111" />
   <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href="https://kafeel007.github.io/portfolio/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kafeel A" />
   <meta property="og:locale" content="en_IN" />
+  <meta property="og:url" content="https://kafeel007.github.io/portfolio/" />
   <meta property="og:title" content="Kafeel A | Aspiring Software Developer" />
   <meta property="og:description" content="Turning curiosity into code. Third-year Computer Science Engineering student exploring programming and building meaningful digital experiences." />
-  <meta property="og:image" content="assets/images/og-cover.png" />
+  <meta property="og:image" content="https://kafeel007.github.io/portfolio/assets/images/og-cover.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -24,7 +26,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Kafeel A | Aspiring Software Developer" />
   <meta name="twitter:description" content="Turning curiosity into code. Third-year Computer Science Engineering student exploring programming and building meaningful digital experiences." />
-  <meta name="twitter:image" content="assets/images/og-cover.png" />
+  <meta name="twitter:image" content="https://kafeel007.github.io/portfolio/assets/images/og-cover.png" />
   <meta name="twitter:image:alt" content="Kafeel A — Aspiring Software Developer. Turning curiosity into code." />
 
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -41,7 +43,9 @@
     "name": "Kafeel A",
     "jobTitle": "Aspiring Software Developer",
     "description": "Third-year Computer Science Engineering student passionate about programming, problem-solving and building meaningful digital experiences.",
+    "url": "https://kafeel007.github.io/portfolio/",
     "email": "mailto:mohammedkafeel178@gmail.com",
+    "telephone": "+917339211880",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Trichy",
@@ -467,12 +471,16 @@
     <section class="section contact" id="contact" aria-label="Contact">
       <div class="container">
         <div class="contact__grid">
-          <div class="contact__info reveal">
+          <div class="contact__intro reveal">
             <p class="contact__lead">
               Have an idea, opportunity, or interesting project? I'd be happy
               to connect.
             </p>
 
+            <p class="contact__status"><span class="status__dot"></span>Currently learning. Always building.</p>
+          </div>
+
+          <div class="contact__details reveal">
             <div class="contact__email-block">
               <span class="contact__label">Email</span>
               <div class="contact__email-row">
@@ -508,54 +516,7 @@
                 <svg class="icon contact-link__arrow" aria-hidden="true"><use href="#i-arrow-up" /></svg>
               </a>
             </div>
-
-            <p class="contact__status"><span class="status__dot"></span>Currently learning. Always building.</p>
           </div>
-
-          <form class="contact-form reveal" id="contactForm" action="/api/contact" method="post" novalidate>
-            <div class="contact-form__top">
-              <span>Send a message</span>
-              <span class="contact-form__note">Replies go to your inbox.</span>
-            </div>
-
-            <div class="form-grid">
-              <div class="field">
-                <label for="name">Name <span aria-hidden="true">*</span></label>
-                <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" maxlength="80" required aria-describedby="name-error" />
-                <p class="field__error" id="name-error"></p>
-              </div>
-
-              <div class="field">
-                <label for="email">Email <span aria-hidden="true">*</span></label>
-                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="160" required aria-describedby="email-error" />
-                <p class="field__error" id="email-error"></p>
-              </div>
-
-              <div class="field field--full">
-                <label for="subject">Subject <span aria-hidden="true">*</span></label>
-                <input type="text" id="subject" name="subject" placeholder="What is this about?" maxlength="120" required aria-describedby="subject-error" />
-                <p class="field__error" id="subject-error"></p>
-              </div>
-
-              <div class="field field--full">
-                <label for="message">Message <span aria-hidden="true">*</span></label>
-                <textarea id="message" name="message" rows="5" placeholder="Tell me a little about it…" maxlength="3000" required aria-describedby="message-error"></textarea>
-                <p class="field__error" id="message-error"></p>
-              </div>
-
-              <div class="hp-field" aria-hidden="true">
-                <label for="company">Company</label>
-                <input type="text" id="company" name="company" tabindex="-1" autocomplete="off" />
-              </div>
-            </div>
-
-            <button class="btn btn--primary contact-form__submit" id="submitBtn" type="submit">
-              <span class="btn__label">Send Message</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow" /></svg>
-            </button>
-
-            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
-          </form>
         </div>
       </div>
     </section>

@@ -2182,14 +2182,21 @@ body.menu-open {
    ========================================================= */
 .contact__grid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 24px;
-  align-items: start;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(40px, 8vw, 110px);
+  align-items: stretch;
 }
 
-.contact__info {
-  grid-column: 1 / 6;
-  padding-right: clamp(0px, 2vw, 28px);
+.contact__intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(36px, 5vw, 64px);
+  min-width: 0;
+}
+
+.contact__details {
+  min-width: 0;
 }
 
 .contact__lead {
@@ -2203,7 +2210,7 @@ body.menu-open {
 }
 
 .contact__email-block {
-  margin-top: 48px;
+  margin-top: 0;
   padding-top: 18px;
   border-top: 1px solid var(--line);
 }
@@ -2288,7 +2295,7 @@ body.menu-open {
 }
 
 .contact__links {
-  margin-top: 40px;
+  margin-top: 32px;
   border-top: 1px solid var(--line);
 }
 
@@ -2360,157 +2367,12 @@ body.menu-open {
   display: flex;
   align-items: center;
   gap: 9px;
-  margin-top: 36px;
+  margin-top: 0;
   font-family: var(--font-mono);
   font-size: 8.5px;
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: #777;
-}
-
-/* Form */
-.contact-form {
-  grid-column: 7 / 13;
-  padding: clamp(24px, 3.5vw, 40px);
-  border: 1px solid var(--line);
-  background: var(--bg-2);
-}
-
-.contact-form__top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 20px;
-  padding-bottom: 18px;
-  border-bottom: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: 8.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #8a8a8a;
-}
-
-.contact-form__note {
-  font-size: 7.5px;
-  letter-spacing: 0.06em;
-  color: #555;
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px 20px;
-  margin-top: 28px;
-}
-
-.field {
-  min-width: 0;
-}
-
-.field--full {
-  grid-column: 1 / -1;
-}
-
-.field label {
-  display: block;
-  margin-bottom: 8px;
-  font-family: var(--font-mono);
-  font-size: 8px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #888;
-}
-
-.field label span {
-  color: var(--accent);
-}
-
-.field input,
-.field textarea {
-  display: block;
-  width: 100%;
-  padding: 9px 0 13px;
-  border: 0;
-  border-bottom: 1px solid var(--line-strong);
-  border-radius: 0;
-  background: transparent;
-  font-size: 14.5px;
-  line-height: 1.5;
-  color: var(--ink);
-  transition: border-color 0.25s var(--ease);
-}
-
-.field input::placeholder,
-.field textarea::placeholder {
-  color: #555;
-  opacity: 1;
-}
-
-.field input:focus,
-.field textarea:focus {
-  outline: none;
-  border-bottom-color: var(--accent);
-}
-
-.field input:focus-visible,
-.field textarea:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-}
-
-.field textarea {
-  min-height: 116px;
-  resize: vertical;
-}
-
-.field.is-invalid input,
-.field.is-invalid textarea {
-  border-bottom-color: var(--danger);
-}
-
-.field__error {
-  min-height: 16px;
-  margin-top: 6px;
-  font-size: 11px;
-  line-height: 1.45;
-  color: var(--danger);
-}
-
-.hp-field {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.contact-form__submit {
-  width: 100%;
-  justify-content: space-between;
-  margin-top: 8px;
-}
-
-.form-status {
-  min-height: 20px;
-  margin-top: 14px;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--muted);
-}
-
-.form-status.is-success {
-  color: var(--accent);
-}
-
-.form-status.is-error {
-  color: var(--danger);
-}
-
-.form-status a {
-  color: var(--accent);
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
 
 /* =========================================================
@@ -2733,14 +2595,6 @@ body.menu-open {
   .orbit {
     --orbit-size: clamp(340px, 58vw, 520px);
   }
-
-  .contact__info {
-    grid-column: 1 / 7;
-  }
-
-  .contact-form {
-    grid-column: 7 / 13;
-  }
 }
 
 @media (max-width: 900px) {
@@ -2859,13 +2713,8 @@ body.menu-open {
     gap: 48px;
   }
 
-  .contact__info {
-    grid-column: 1 / -1;
-    padding-right: 0;
-  }
-
-  .contact-form {
-    grid-column: 1 / -1;
+  .contact__intro {
+    gap: 28px;
   }
 
   .contact__lead {
@@ -3073,15 +2922,6 @@ body.menu-open {
   .contact__email {
     font-size: 1.05rem;
     overflow-wrap: anywhere;
-  }
-
-  .form-grid {
-    grid-template-columns: 1fr;
-    gap: 18px;
-  }
-
-  .contact-form {
-    padding: 22px 18px;
   }
 
   .footer__top {
