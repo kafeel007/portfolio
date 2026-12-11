@@ -14,6 +14,8 @@
     python: "#ffd95c",
     java: "#ff9e6d",
     html: "#ff7e8b",
+    css: "#63b3ff",
+    javascript: "#f7df1e",
     git: "#77e7c5",
     github: "#c6aaff",
   };
@@ -23,6 +25,8 @@
     "#ffd95c",
     "#ff9e6d",
     "#ff7e8b",
+    "#63b3ff",
+    "#f7df1e",
     "#77e7c5",
     "#c6aaff",
   ];
@@ -36,7 +40,7 @@
     color: PALETTE[skill.id] || FALLBACK_COLORS[index % FALLBACK_COLORS.length],
   }));
 
-  const sectorAngle = skills.length ? 360 / skills.length : 60;
+  const sectorAngle = skills.length ? 360 / skills.length : 45;
 
   /* ---------- DOM ---------- */
   const $ = (selector, scope = document) => scope.querySelector(selector);

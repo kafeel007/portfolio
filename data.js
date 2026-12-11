@@ -53,6 +53,22 @@ const SKILLS = [
       "The structure of every web page, and the foundation I'm building my front-end skills on.",
   },
   {
+    id: "css",
+    name: "CSS",
+    category: "Web Technology",
+    icon: "assets/icons/css.svg",
+    description:
+      "Layout, colour and responsive styling — the layer that turns plain markup into a real interface.",
+  },
+  {
+    id: "javascript",
+    name: "JavaScript",
+    category: "Web Technology",
+    icon: "assets/icons/javascript.svg",
+    description:
+      "The language that makes pages interactive, from small DOM effects to the logic behind this portfolio.",
+  },
+  {
     id: "git",
     name: "Git",
     category: "Developer Tools",

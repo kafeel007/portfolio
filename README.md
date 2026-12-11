@@ -68,9 +68,10 @@ graceful fallback. It appears only if the image fails to load.
 
 ## Skill wheel
 
-`wheel.html` is a standalone page with a 3D CSS wheel. The portfolio links to it
-from the skills section. It loads the same `data.js` and local skill icons, so
-the six sections stay in sync with `window.SKILLS`.
+`wheel.html` is a standalone page with a 3D CSS wheel. It is reachable directly
+at `/wheel.html` and is not linked from the portfolio. It loads the same
+`data.js` and local skill icons, so all sections stay in sync with
+`window.SKILLS`.
 
 What it does:
 

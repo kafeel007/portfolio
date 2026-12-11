@@ -673,13 +673,15 @@ ol {
   inset: 0;
   border-radius: 50%;
   background: conic-gradient(
-    from -30deg,
-    #8fb4ff 0deg 60deg,
-    #ffd95c 60deg 120deg,
-    #ff9e6d 120deg 180deg,
-    #ff7e8b 180deg 240deg,
-    #77e7c5 240deg 300deg,
-    #c6aaff 300deg 360deg
+    from -22.5deg,
+    #8fb4ff 0deg 45deg,
+    #ffd95c 45deg 90deg,
+    #ff9e6d 90deg 135deg,
+    #ff7e8b 135deg 180deg,
+    #63b3ff 180deg 225deg,
+    #f7df1e 225deg 270deg,
+    #77e7c5 270deg 315deg,
+    #c6aaff 315deg 360deg
   );
 }
 
@@ -693,9 +695,9 @@ ol {
     radial-gradient(circle at 36% 23%, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.09) 28%, transparent 47%),
     radial-gradient(circle at 50% 52%, transparent 42%, rgba(9, 12, 7, 0.08) 59%, rgba(9, 12, 7, 0.34) 82%, rgba(9, 12, 7, 0.6) 100%),
     repeating-conic-gradient(
-      from -30deg,
-      transparent 0deg 59.35deg,
-      rgba(8, 11, 6, 0.24) 59.35deg 60deg
+      from -22.5deg,
+      transparent 0deg 44.35deg,
+      rgba(8, 11, 6, 0.24) 44.35deg 45deg
     );
 }
 
@@ -1746,6 +1748,7 @@ body.dialog-open {
   }
 
   .legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     margin-top: 22px;
   }
 
